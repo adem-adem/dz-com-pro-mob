@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#0B1F3A">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self';">
+  <title>DZ Commerce PRO — Mobile v2.0.0</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+
+  <!-- Mandatory License Lock Screen -->
+  <div id="lock-screen" class="lock-screen">
+    <div class="lock-card">
+      <div class="lock-brand">
+        <div class="lock-logo">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        </div>
+        <div>
+          <h1 class="lock-title">DZ Commerce PRO</h1>
+          <p class="lock-sub">إدارة محلات الملابس والأحذية — تفعيل البرنامج</p>
+        </div>
+      </div>
+
+      <div class="hwid-box">
+        <div>
+          <span class="hwid-label">معرّف هذا الجهاز (HWID)</span>
+          <span id="lock-hwid" class="hwid-code">DZ-0000-0000-0000</span>
+        </div>
+        <button id="btn-copy-hwid" type="button" class="btn btn-gold btn-sm">نسخ</button>
+      </div>
+
+      <div class="field">
+        <label for="license-key-input">مفتاح التفعيل (DZPRO-...)</label>
+        <input id="license-key-input" type="text" class="input ltr" placeholder="DZPRO-XXXXXXXX-YYYYMMDD-XXXXXXXXXXXX" autocomplete="off">
+      </div>
+
+      <button id="btn-activate" type="button" class="btn btn-primary btn-block mt-12">تفعيل البرنامج</button>
+      <div id="lock-error" class="lock-error hidden"></div>
+      <p class="lock-hint">أرسل معرّف الجهاز أعلاه للحصول على مفتاح التفعيل من أداة keygen.html</p>
+    </div>
+  </div>
+
+  <!-- App Shell -->
+  <div id="app-shell" class="app-shell hidden">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="topbar-right">
+        <button id="btn-open-drawer" type="button" class="menu-btn" aria-label="القائمة">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="topbar-title-wrap">
+          <div id="topbar-store-name" class="topbar-brand">DZ Commerce PRO</div>
+          <div id="topbar-page-title" class="topbar-title">الرئيسية</div>
+        </div>
+      </div>
+      <div id="topbar-lic-badge" class="topbar-badge">مفعّل</div>
+    </header>
+
+    <!-- Drawer Backdrop -->
+    <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+
+    <!-- Sidebar / Slide-out Drawer (All 11 Desktop Sections) -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-head">
+        <div class="sidebar-brand">
+          <div class="sidebar-logo">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <div>
+            <div class="sidebar-name">DZ Commerce PRO</div>
+            <div class="sidebar-ver">نسخة الهاتف v2.0.0</div>
+          </div>
+        </div>
+        <button id="btn-close-drawer" type="button" class="close-drawer-btn" aria-label="إغلاق">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-page="home">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>
+          الرئيسية
+        </button>
+        <button type="button" class="nav-item" data-page="sales">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></span>
+          المبيعات ونقطة البيع
+        </button>
+        <button type="button" class="nav-item" data-page="purchases">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+          المشتريات
+        </button>
+        <button type="button" class="nav-item" data-page="stock">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></span>
+          المخزون والمنتجات
+        </button>
+        <div class="nav-sep"></div>
+        <button type="button" class="nav-item" data-page="clients">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
+          العملاء والديون
+        </button>
+        <button type="button" class="nav-item" data-page="suppliers">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></span>
+          الموردون
+        </button>
+        <button type="button" class="nav-item" data-page="expenses">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+          المصاريف
+        </button>
+        <button type="button" class="nav-item" data-page="reports">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
+          التقارير والأرباح
+        </button>
+        <div class="nav-sep"></div>
+        <button type="button" class="nav-item" data-page="settings">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
+          الإعدادات
+        </button>
+        <button type="button" class="nav-item" data-page="backup">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>
+          النسخ الاحتياطي
+        </button>
+        <button type="button" class="nav-item" data-page="about">
+          <span class="nav-icon"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>
+          حول البرنامج
+        </button>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="lic-mini-label">صلاحية التفعيل</div>
+        <div id="sidebar-lic-info" class="lic-mini-val">—</div>
+      </div>
+    </aside>
+
+    <!-- Main Pages -->
+    <main class="main-content">
+
+      <!-- 1. HOME -->
+      <section id="page-home" class="page active">
+        <div class="kpi-grid">
+          <div class="kpi-card gold">
+            <div class="kpi-label">مبيعات اليوم</div>
+            <div id="kpi-sales-today" class="kpi-val">0 دج</div>
+          </div>
+          <div class="kpi-card ok">
+            <div class="kpi-label">صافي ربح اليوم</div>
+            <div id="kpi-profit-today" class="kpi-val">0 دج</div>
+          </div>
+          <div class="kpi-card danger">
+            <div class="kpi-label">ديون العملاء</div>
+            <div id="kpi-client-debt" class="kpi-val">0 دج</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">تنبيهات المخزون</div>
+            <div id="kpi-low-stock" class="kpi-val">0</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">إجراءات سريعة</h2>
+          </div>
+          <div class="quick-grid">
+            <button type="button" class="btn btn-gold" data-jump="sales">بيع جديد</button>
+            <button type="button" class="btn btn-primary" data-jump="purchases">شراء جديد</button>
+            <button type="button" class="btn btn-outline" data-jump="stock">المخزون</button>
+            <button type="button" class="btn btn-light" data-jump="expenses">مصروف جديد</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">آخر فواتير البيع</h2>
+            <button type="button" class="btn btn-sm btn-light" data-jump="sales:history">عرض الكل</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>الفاتورة</th>
+                  <th>المنتج المباع</th>
+                  <th>العميل</th>
+                  <th>الإجمالي</th>
+                </tr>
+              </thead>
+              <tbody id="home-recent-sales"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">منتجات قاربت على النفاد</h2>
+            <button type="button" class="btn btn-sm btn-light" data-jump="stock">إدارة المخزون</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>المنتج</th>
+                  <th>المقاس/اللون</th>
+                  <th>المتوفر</th>
+                  <th>الحد الأدنى</th>
+                </tr>
+              </thead>
+              <tbody id="home-low-stock"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SALES -->
+      <section id="page-sales" class="page">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab-group="sales" data-tab="pos">نقطة البيع</button>
+          <button type="button" class="tab-btn" data-tab-group="sales" data-tab="history">سجل المبيعات</button>
+        </div>
+
+        <div id="sales-tab-pos">
+          <div class="pos-layout">
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">اختيار المنتجات</h2>
+              </div>
+              <input id="pos-search" type="search" class="input" placeholder="ابحث بالاسم أو الباركود أو المقاس...">
+              <div id="pos-products" class="pos-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <h2 class="card-title">سلة البيع</h2>
+                <button id="btn-clear-cart" type="button" class="btn btn-sm btn-light">إفراغ</button>
+              </div>
+              <div id="pos-cart"></div>
+              <div class="form-grid mt-12">
+                <div class="field">
+                  <label for="pos-client">العميل</label>
+                  <select id="pos-client" class="select"></select>
+                </div>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="pos-discount">الخصم (دج)</label>
+                    <input id="pos-discount" type="number" min="0" value="0" class="input ltr">
+                  </div>
+                  <div class="field">
+                    <label for="pos-paid">المدفوع (دج)</label>
+                    <input id="pos-paid" type="number" min="0" placeholder="تلقائي = الكل" class="input ltr">
+                  </div>
+                </div>
+              </div>
+              <div class="cart-summary">
+                <div class="sum-line"><span>المجموع الفرعي</span><strong id="pos-subtotal">0 دج</strong></div>
+                <div class="sum-line"><span>الخصم</span><strong id="pos-discount-val">0 دج</strong></div>
+                <div class="sum-line total"><span>الإجمالي النهائي</span><strong id="pos-total">0 دج</strong></div>
+                <div class="sum-line"><span>المتبقي (دين على العميل)</span><strong id="pos-remain">0 دج</strong></div>
+              </div>
+              <button id="btn-complete-sale" type="button" class="btn btn-gold btn-block mt-12">إتمام البيع وإصدار الإيصال</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="sales-tab-history" class="hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">سجل فواتير المبيعات</h2>
+              <input id="sales-history-search" type="search" class="input" placeholder="بحث برقم الفاتورة أو اسم المنتج...">
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>رقم الفاتورة</th>
+                    <th>التاريخ</th>
+                    <th>اسم المنتج المباع</th>
+                    <th>العميل</th>
+                    <th>الإجمالي</th>
+                    <th>المدفوع</th>
+                    <th>المتبقي</th>
+                    <th>إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="sales-history-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. PURCHASES -->
+      <section id="page-purchases" class="page">
+        <div class="tabs">
+          <button type="button" class="tab-btn active" data-tab-group="purchases" data-tab="new">شراء جديد</button>
+          <button type="button" class="tab-btn" data-tab-group="purchases" data-tab="history">سجل المشتريات</button>
+        </div>
+
+        <div id="purchases-tab-new">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">تسجيل فاتورة شراء</h2>
+              <button id="btn-quick-new-prod" type="button" class="btn btn-sm btn-outline">+ منتج جديد</button>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label for="pur-supplier">المورد</label>
+                <select id="pur-supplier" class="select"></select>
+              </div>
+              <div class="field">
+                <label for="pur-product">المنتج المشتَرى</label>
+                <select id="pur-product" class="select"></select>
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="pur-qty">الكمية</label>
+                  <input id="pur-qty" type="number" min="1" value="1" class="input ltr">
+                </div>
+                <div class="field">
+                  <label for="pur-cost">سعر الشراء للوحدة (دج)</label>
+                  <input id="pur-cost" type="number" min="0" value="0" class="input ltr">
+                </div>
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="pur-paid">المدفوع للمورد (دج)</label>
+                  <input id="pur-paid" type="number" min="0" placeholder="تلقائي = الكل" class="input ltr">
+                </div>
+                <div class="field">
+                  <label>إجمالي الشراء</label>
+                  <input id="pur-total-preview" type="text" class="input ltr" value="0 دج" readonly>
+                </div>
+              </div>
+              <div class="field">
+                <label for="pur-note">ملاحظة</label>
+                <input id="pur-note" type="text" class="input" placeholder="رقم وصل المورد أو ملاحظات...">
+              </div>
+              <button id="btn-save-purchase" type="button" class="btn btn-primary btn-block">حفظ فاتورة الشراء وتحديث المخزون</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="purchases-tab-history" class="hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2 class="card-title">سجل المشتريات</h2>
+              <input id="pur-history-search" type="search" class="input" placeholder="بحث باسم المنتج أو المورد...">
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>الرقم</th>
+                    <th>التاريخ</th>
+                    <th>اسم المنتج المشتَرى</th>
+                    <th>المورد</th>
+                    <th>الكمية</th>
+                    <th>الإجمالي</th>
+                    <th>المدفوع</th>
+                    <th>إجراء</th>
+                  </tr>
+                </thead>
+                <tbody id="pur-history-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. STOCK -->
+      <section id="page-stock" class="page">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">المخزون والمنتجات</h2>
+            <button id="btn-add-product" type="button" class="btn btn-gold btn-sm">+ إضافة منتج</button>
+          </div>
+          <div class="form-row-2 mb-8">
+            <input id="stock-search" type="search" class="input" placeholder="بحث بالاسم أو الباركود...">
+            <select id="stock-filter" class="select">
+              <option value="all">كل المنتجات</option>
+              <option value="low">مخزون منخفض فقط</option>
+              <option value="out">نفد من المخزون</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>المنتج</th>
+                  <th>الفئة</th>
+                  <th>المقاس/اللون</th>
+                  <th>سعر الشراء</th>
+                  <th>سعر البيع</th>
+                  <th>الكمية</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="stock-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. CLIENTS -->
+      <section id="page-clients" class="page">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">إضافة عميل جديد</h2>
+          </div>
+          <div class="form-row-2">
+            <input id="cli-name" type="text" class="input" placeholder="اسم العميل">
+            <input id="cli-phone" type="tel" class="input ltr" placeholder="رقم الهاتف">
+          </div>
+          <button id="btn-add-client" type="button" class="btn btn-primary btn-block mt-8">إضافة العميل</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">قائمة العملاء والديون</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>العميل</th>
+                  <th>الهاتف</th>
+                  <th>الدين المستحق</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="clients-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. SUPPLIERS -->
+      <section id="page-suppliers" class="page">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">إضافة مورد جديد</h2>
+          </div>
+          <div class="form-row-2">
+            <input id="sup-name" type="text" class="input" placeholder="اسم المورد">
+            <input id="sup-phone" type="tel" class="input ltr" placeholder="رقم الهاتف">
+          </div>
+          <button id="btn-add-supplier" type="button" class="btn btn-primary btn-block mt-8">إضافة المورد</button>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">قائمة الموردين والمستحقات</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>المورد</th>
+                  <th>الهاتف</th>
+                  <th>المستحق له</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="suppliers-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. EXPENSES -->
+      <section id="page-expenses" class="page">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">تسجيل مصروف</h2>
+          </div>
+          <div class="form-grid">
+            <div class="form-row-2">
+              <div class="field">
+                <label for="exp-cat">الفئة</label>
+                <select id="exp-cat" class="select">
+                  <option value="إيجار">إيجار</option>
+                  <option value="كهرباء وماء">كهرباء وماء</option>
+                  <option value="رواتب">رواتب</option>
+                  <option value="نقل وشحن">نقل وشحن</option>
+                  <option value="صيانة">صيانة</option>
+                  <option value="أخرى">أخرى</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="exp-amount">المبلغ (دج)</label>
+                <input id="exp-amount" type="number" min="1" class="input ltr" placeholder="0">
+              </div>
+            </div>
+            <div class="field">
+              <label for="exp-note">البيان</label>
+              <input id="exp-note" type="text" class="input" placeholder="تفاصيل المصروف...">
+            </div>
+            <button id="btn-add-expense" type="button" class="btn btn-primary btn-block">حفظ المصروف</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">سجل المصاريف</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>الفئة</th>
+                  <th>البيان</th>
+                  <th>المبلغ</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="expenses-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. REPORTS -->
+      <section id="page-reports" class="page">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">فترة التقرير</h2>
+            <select id="rep-range" class="select">
+              <option value="today">اليوم</option>
+              <option value="week">آخر 7 أيام</option>
+              <option value="month" selected>آخر 30 يوماً</option>
+              <option value="all">كل الفترة</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card gold">
+            <div class="kpi-label">إجمالي المبيعات</div>
+            <div id="rep-sales" class="kpi-val">0 دج</div>
+          </div>
+          <div class="kpi-card ok">
+            <div class="kpi-label">مجمل الربح</div>
+            <div id="rep-gross" class="kpi-val">0 دج</div>
+          </div>
+          <div class="kpi-card danger">
+            <div class="kpi-label">المصاريف</div>
+            <div id="rep-expenses" class="kpi-val">0 دج</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">صافي الربح</div>
+            <div id="rep-net" class="kpi-val">0 دج</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title mb-8">ملخص الذمم والمشتريات</h2>
+          <div class="info-grid">
+            <div class="info-row"><span>إجمالي المشتريات في الفترة</span><strong id="rep-purchases">0 دج</strong></div>
+            <div class="info-row"><span>تكلفة البضاعة المباعة</span><strong id="rep-cogs">0 دج</strong></div>
+            <div class="info-row"><span>ديون العملاء الإجمالية</span><strong id="rep-c-debt">0 دج</strong></div>
+            <div class="info-row"><span>مستحقات الموردين الإجمالية</span><strong id="rep-s-debt">0 دج</strong></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title mb-8">أكثر المنتجات مبيعاً</h2>
+          <div id="rep-top-products"></div>
+        </div>
+      </section>
+
+      <!-- 9. SETTINGS -->
+      <section id="page-settings" class="page">
+        <div class="card">
+          <h2 class="card-title mb-8">بيانات المتجر والفواتير</h2>
+          <div class="form-grid">
+            <div class="field">
+              <label for="set-store-name">اسم المتجر</label>
+              <input id="set-store-name" type="text" class="input" placeholder="DZ Commerce PRO">
+            </div>
+            <div class="field">
+              <label for="set-store-phone">هاتف المتجر</label>
+              <input id="set-store-phone" type="tel" class="input ltr" placeholder="0550 00 00 00">
+            </div>
+            <div class="field">
+              <label for="set-store-addr">العنوان</label>
+              <input id="set-store-addr" type="text" class="input" placeholder="الجزائر العاصمة">
+            </div>
+            <div class="field">
+              <label for="set-inv-prefix">بادئة رقم الفاتورة</label>
+              <input id="set-inv-prefix" type="text" class="input ltr" placeholder="FAC-">
+            </div>
+            <div class="field">
+              <label for="set-footer">رسالة أسفل الإيصال</label>
+              <input id="set-footer" type="text" class="input" placeholder="شكراً لزيارتكم">
+            </div>
+            <button id="btn-save-settings" type="button" class="btn btn-gold btn-block">حفظ الإعدادات</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. BACKUP -->
+      <section id="page-backup" class="page">
+        <div class="card">
+          <h2 class="card-title mb-8">إحصائيات قاعدة البيانات المحلية</h2>
+          <div class="info-grid">
+            <div class="info-row"><span>عدد المنتجات</span><strong id="bk-products">0</strong></div>
+            <div class="info-row"><span>فواتير المبيعات</span><strong id="bk-sales">0</strong></div>
+            <div class="info-row"><span>فواتير المشتريات</span><strong id="bk-purchases">0</strong></div>
+            <div class="info-row"><span>العملاء / الموردون</span><strong id="bk-parties">0</strong></div>
+            <div class="info-row"><span>آخر نسخة احتياطية</span><strong id="bk-last">لا توجد</strong></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title mb-8">النسخ والاستعادة</h2>
+          <div class="form-grid">
+            <button id="btn-export-backup" type="button" class="btn btn-gold btn-block">تصدير نسخة احتياطية (JSON)</button>
+            <button id="btn-import-backup" type="button" class="btn btn-primary btn-block">استيراد نسخة احتياطية</button>
+            <input id="import-file-input" type="file" accept=".json,application/json" class="file-input-hidden">
+            <button id="btn-reset-db" type="button" class="btn btn-danger btn-block">إعادة ضبط المصنع (حذف البيانات)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. ABOUT -->
+      <section id="page-about" class="page">
+        <div class="card">
+          <h2 class="card-title mb-8">معلومات البرنامج والترخيص</h2>
+          <div class="info-grid">
+            <div class="info-row"><span>البرنامج</span><strong>DZ Commerce PRO (Mobile)</strong></div>
+            <div class="info-row"><span>الإصدار</span><strong class="ltr">v2.0.0</strong></div>
+            <div class="info-row"><span>معرّف الجهاز (HWID)</span><strong id="about-hwid" class="ltr">—</strong></div>
+            <div class="info-row"><span>حالة التفعيل</span><strong id="about-lic-status">—</strong></div>
+            <div class="info-row"><span>تاريخ انتهاء الصلاحية</span><strong id="about-lic-expiry">—</strong></div>
+            <div class="info-row"><span>المدة المتبقية</span><strong id="about-lic-remaining">—</strong></div>
+            <div class="info-row"><span>مفتاح التفعيل الحالي</span><strong id="about-lic-key" class="ltr">—</strong></div>
+          </div>
+          <div class="flex-gap mt-12">
+            <button id="btn-about-copy-hwid" type="button" class="btn btn-outline btn-sm">نسخ معرّف الجهاز</button>
+            <button id="btn-change-license" type="button" class="btn btn-gold btn-sm">تجديد / تغيير المفتاح</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom Quick Navigation (Phones) -->
+    <nav class="bottombar">
+      <button type="button" class="bnav-btn active" data-page="home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+        <span>الرئيسية</span>
+      </button>
+      <button type="button" class="bnav-btn" data-page="sales">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+        <span>المبيعات</span>
+      </button>
+      <button type="button" class="bnav-btn" data-page="stock">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
+        <span>المخزون</span>
+      </button>
+      <button type="button" class="bnav-btn" data-page="reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>التقارير</span>
+      </button>
+      <button id="bnav-more" type="button" class="bnav-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        <span>المزيد</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Product Modal -->
+  <div id="modal-product" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-prod-title" class="modal-title">إضافة منتج</h3>
+        <button type="button" class="btn btn-sm btn-light" data-close-modal="modal-product">إغلاق</button>
+      </div>
+      <div class="form-grid">
+        <div class="field">
+          <label for="mp-name">اسم المنتج</label>
+          <input id="mp-name" type="text" class="input" placeholder="مثال: قميص رجالي كلاسيكي">
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="mp-cat">الفئة</label>
+            <input id="mp-cat" type="text" class="input" placeholder="ملابس / أحذية">
+          </div>
+          <div class="field">
+            <label for="mp-barcode">الباركود</label>
+            <input id="mp-barcode" type="text" class="input ltr" placeholder="6130001">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="mp-size">المقاس</label>
+            <input id="mp-size" type="text" class="input ltr" placeholder="L / 42">
+          </div>
+          <div class="field">
+            <label for="mp-color">اللون</label>
+            <input id="mp-color" type="text" class="input" placeholder="أزرق / أسود">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="mp-cost">سعر الشراء (دج)</label>
+            <input id="mp-cost" type="number" min="0" value="0" class="input ltr">
+          </div>
+          <div class="field">
+            <label for="mp-price">سعر البيع (دج)</label>
+            <input id="mp-price" type="number" min="0" value="0" class="input ltr">
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="field">
+            <label for="mp-qty">الكمية المتوفرة</label>
+            <input id="mp-qty" type="number" min="0" value="0" class="input ltr">
+          </div>
+          <div class="field">
+            <label for="mp-min">حد التنبيه</label>
+            <input id="mp-min" type="number" min="0" value="3" class="input ltr">
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button id="btn-save-prod" type="button" class="btn btn-gold btn-block">حفظ المنتج</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Payment Modal (Client / Supplier) -->
+  <div id="modal-payment" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-pay-title" class="modal-title">تسجيل دفعة</h3>
+        <button type="button" class="btn btn-sm btn-light" data-close-modal="modal-payment">إغلاق</button>
+      </div>
+      <div class="info-row mb-8"><span id="modal-pay-label">الرصيد الحالي</span><strong id="modal-pay-balance">0 دج</strong></div>
+      <div class="field">
+        <label for="modal-pay-amount">المبلغ المدفوع (دج)</label>
+        <input id="modal-pay-amount" type="number" min="1" class="input ltr">
+      </div>
+      <div class="modal-actions">
+        <button id="btn-confirm-pay" type="button" class="btn btn-ok btn-block">تأكيد الدفع</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Receipt Modal -->
+  <div id="modal-receipt" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 class="modal-title">إيصال البيع</h3>
+        <button type="button" class="btn btn-sm btn-light" data-close-modal="modal-receipt">إغلاق</button>
+      </div>
+      <div id="receipt-content" class="receipt-paper"></div>
+      <div class="modal-actions">
+        <button id="btn-print-receipt" type="button" class="btn btn-primary btn-block">طباعة / حفظ PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

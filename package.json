@@ -1,0 +1,16 @@
+{
+  "name": "dz-commerce-pro-mobile",
+  "version": "2.0.0",
+  "description": "DZ Commerce PRO — Full Desktop-Parity Mobile PWA & Android APK (Clothing & Shoes)",
+  "scripts": {
+    "cap:add": "npx cap add android",
+    "cap:sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^5.7.8",
+    "@capacitor/core": "^5.7.8"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^5.7.8"
+  }
+}
