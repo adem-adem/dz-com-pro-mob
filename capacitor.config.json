@@ -1,9 +1,0 @@
-{
-  "appId": "com.dzcommerce.pro",
-  "appName": "DZ Commerce PRO",
-  "webDir": "www",
-  "bundledWebRuntime": false,
-  "android": {
-    "allowMixedContent": false
-  }
-}
